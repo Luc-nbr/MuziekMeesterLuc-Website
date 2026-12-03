@@ -1,16 +1,36 @@
 /*
-  MuziekMeesterLuc — alle inhoud van de site staat in dit bestand.
+  MuziekMeesterLuc: alle inhoud van de site staat in dit bestand.
   Iets toevoegen? Kopieer een blok tussen { } en pas de tekst aan.
   Zie README.md voor uitleg.
 */
+import type { NoteName } from '@/lib/notes';
 
-/* ---------- LIEDJES ----------
-   melodie: noten gescheiden door spaties, maten met |
-   C D E F G A B = gewone noten, C' = hoge do, G, = lage sol
-   :2 = twee tellen, :.5 = halve tel, _ = rust
-   audio: (optioneel) pad naar een eigen opname, bv. 'muziek/mijn-liedje.mp3'
-*/
-window.LIEDJES = [
+export type Liedje = {
+  titel: string;
+  info: string;
+  tempo: number;
+  /** noten met spaties, maten met |. C' = hoge do, G, = lage sol, :2 = twee tellen, _ = rust */
+  melodie: string;
+  /** optioneel: eigen opname in /public, bv. '/muziek/liedje.mp3' */
+  audio?: string;
+};
+
+export type Lesplan = {
+  titel: string;
+  groep: '1-2' | '3-4' | '5-6' | '7-8';
+  thema: string;
+  duur: number;
+  kleur: NoteName;
+  kort: string;
+  doel: string;
+  materiaal: string[];
+  stappen: string[];
+  tip?: string;
+  /** optioneel: download in /public, bv. '/materiaal/les.pdf' */
+  pdf?: string;
+};
+
+export const LIEDJES: Liedje[] = [
   {
     titel: 'Vader Jacob',
     info: 'Traditioneel · groep 1–6 · ook als canon',
@@ -37,12 +57,7 @@ window.LIEDJES = [
   }
 ];
 
-/* ---------- LESPLANNEN ----------
-   groep: '1-2', '3-4', '5-6' of '7-8'
-   thema: vrij te kiezen, bv. Ritme, Zingen, Instrumenten, Luisteren, Componeren
-   pdf: (optioneel) pad naar een download, bv. 'materiaal/les.pdf'
-*/
-window.LESPLANNEN = [
+export const LESPLANNEN: Lesplan[] = [
   {
     titel: 'Hoog en laag op de toonladder-trap',
     groep: '1-2', thema: 'Luisteren', duur: 20,
