@@ -55,7 +55,7 @@ Zo schrijf je de melodie:
 
 **Nieuw lesplan:** voeg een blok toe aan `LESPLANNEN`. Gebruik bij `groep` `'1-2'`, `'3-4'`, `'5-6'` of `'7-8'` en bij `kleur` een noot (`C` tot `B`). Met `pdf: '/materiaal/les.pdf'` verschijnt er een downloadknop (zet het bestand in `public/materiaal`).
 
-**Teksten en foto's:** de bio staat in `components/About.tsx`, het e-mailadres in `components/Contact.tsx` en de hero-teksten in `components/Hero.tsx`. Foto's staan in `public/img`. Het logo is een cartoon van Luc in `public/img/logo/luc-cartoon.webp`; de favicon en app-iconen (`favicon-48.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`) staan in `public/`.
+**Teksten en foto's:** de bio staat in `components/About.tsx`, het e-mailadres in `components/Contact.tsx` en de hero-teksten in `components/Hero.tsx`. Foto's staan in `public/img`. Het logo is een speelse cartoongitaar in `public/img/logo/logo-gitaar.webp` (twee andere varianten staan ernaast als `-alt2` en `-alt3`); de favicon en app-iconen (`favicon-48.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`) staan in `public/`.
 
 ## Lokaal werken
 

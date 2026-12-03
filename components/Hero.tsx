@@ -126,7 +126,7 @@ export default function Hero() {
               animate={{ rotate: [0, -14, 12, -8, 0] }}
               transition={{ duration: 1.6, delay: 1, repeat: Infinity, repeatDelay: 4 }}
             >
-              <Image src="/img/logo/luc-cartoon.webp" alt="" width={80} height={80} />
+              <Image src="/img/logo/logo-gitaar.webp" alt="" width={80} height={80} />
             </motion.span>
             Hoi, ik ben Luc · muziekmeester
           </motion.p>
