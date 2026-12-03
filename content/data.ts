@@ -155,3 +155,79 @@ export const LESPLANNEN: Lesplan[] = [
     tip: 'Daag snelle groepen uit om een beat te maken die past bij een liedje dat ze kennen.'
   }
 ];
+
+/* ---------- EIGEN MUZIEK ----------
+   Singles van Muziek Meester Luc. Nieuwe release? Zet de hoes in public/img/singles
+   en voeg een blok toe (nieuwste bovenaan). apple = link naar het nummer op Apple Music.
+*/
+export type Single = {
+  titel: string;
+  datum: string; // JJJJ-MM-DD
+  duur: string;
+  genre: string;
+  hoes: string;
+  apple: string;
+  /** id's voor de Apple Music-speler: album en nummer */
+  appleAlbum: string;
+  appleTrack: string;
+};
+
+export const ARTIEST = {
+  naam: 'Muziek Meester Luc',
+  apple: 'https://music.apple.com/nl/artist/muziek-meester-luc/1813228514',
+  youtube: 'https://www.youtube.com/channel/UCUqone8cadKISEW_BwoXS3A',
+  spotify: 'https://open.spotify.com/search/Muziek%20Meester%20Luc',
+};
+
+export const SINGLES: Single[] = [
+  {
+    titel: 'Hey waar gaan we heen!',
+    datum: '2026-06-15',
+    duur: '3:02',
+    genre: 'Kindermuziek · Dance',
+    hoes: '/img/singles/hey-waar-gaan-we-heen.jpg',
+    apple: 'https://music.apple.com/nl/album/hey-waar-gaan-we-heen/6780252239?i=6780252240',
+    appleAlbum: '6780252239',
+    appleTrack: '6780252240',
+  },
+  {
+    titel: 'Welkom Sint en Piet!',
+    datum: '2025-11-21',
+    duur: '1:38',
+    genre: 'Kindermuziek · Rock',
+    hoes: '/img/singles/welkom-sint-en-piet.jpg',
+    apple: 'https://music.apple.com/nl/album/welkom-sint-en-piet/1855423036?i=1855423037',
+    appleAlbum: '1855423036',
+    appleTrack: '1855423037',
+  },
+  {
+    titel: 'Spet, spet, spat!',
+    datum: '2025-09-11',
+    duur: '2:12',
+    genre: 'Kindermuziek',
+    hoes: '/img/singles/spet-spet-spat.jpg',
+    apple: 'https://music.apple.com/nl/album/spet-spet-spat/1839585183?i=1839585184',
+    appleAlbum: '1839585183',
+    appleTrack: '1839585184',
+  },
+  {
+    titel: 'Eindelijk Zomer',
+    datum: '2025-07-04',
+    duur: '2:18',
+    genre: 'Kindermuziek',
+    hoes: '/img/singles/eindelijk-zomer.jpg',
+    apple: 'https://music.apple.com/nl/album/eindelijk-zomer/1824594849?i=1824594850',
+    appleAlbum: '1824594849',
+    appleTrack: '1824594850',
+  },
+  {
+    titel: 'Hé Ho Okido',
+    datum: '2025-05-12',
+    duur: '1:09',
+    genre: 'Kindermuziek',
+    hoes: '/img/singles/he-ho-okido.jpg',
+    apple: 'https://music.apple.com/nl/album/h%C3%A9-ho-okido/1813480869?i=1813480870',
+    appleAlbum: '1813480869',
+    appleTrack: '1813480870',
+  },
+];

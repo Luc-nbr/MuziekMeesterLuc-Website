@@ -12,7 +12,13 @@ export const metadata: Metadata = {
   description:
     'Liedjes om mee te spelen, lesplannen en digitaal lesmateriaal voor muziekles op de basisschool. Door MuziekMeesterLuc.',
   alternates: { canonical: '/' },
-  icons: { icon: '/favicon.svg' },
+  icons: {
+    icon: [
+      { url: '/favicon-48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
   openGraph: {
     type: 'website',
     url: '/',
@@ -24,7 +30,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
-export const viewport: Viewport = { themeColor: '#ffe7d6', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#dcf0fc', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

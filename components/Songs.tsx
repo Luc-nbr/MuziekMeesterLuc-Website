@@ -73,7 +73,7 @@ function SongCard({ song, id }: { song: Liedje; id: string }) {
 
 export default function Songs() {
   return (
-    <section className="band muziek" id="muziek">
+    <section className="band muziek" id="meespelen">
       <div className="wrap">
         <Reveal className="sec-head">
           <h2>Liedjes om mee te spelen</h2>

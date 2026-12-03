@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { animate, motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import Staff from './Staff';
-import { LESPLANNEN, LIEDJES } from '@/content/data';
+import { LESPLANNEN, LIEDJES, SINGLES } from '@/content/data';
 import { hitNote, onNoteHit } from '@/lib/bus';
 import { onPlayingChange, playMelody, stopMelody } from '@/lib/audio';
 import { SCALE, noteColor, scaleIndex } from '@/lib/notes';
@@ -126,7 +126,7 @@ export default function Hero() {
               animate={{ rotate: [0, -14, 12, -8, 0] }}
               transition={{ duration: 1.6, delay: 1, repeat: Infinity, repeatDelay: 4 }}
             >
-              ♪
+              <Image src="/img/logo/luc-cartoon.webp" alt="" width={80} height={80} />
             </motion.span>
             Hoi, ik ben Luc · muziekmeester
           </motion.p>
@@ -174,9 +174,9 @@ export default function Hero() {
           </motion.div>
 
           <motion.ul className="stats" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.85 }}>
+            <Counter to={SINGLES.length} label="eigen singles" />
             <Counter to={LIEDJES.length} label="meespeel-liedjes" />
             <Counter to={LESPLANNEN.length} label="lesplannen" />
-            <Counter to={2} label="speeltools" />
           </motion.ul>
         </div>
 

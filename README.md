@@ -11,6 +11,7 @@ Gebouwd met [Next.js](https://nextjs.org) (App Router, TypeScript) en [Motion](h
 | Hero | Titel die woord voor woord binnenkomt, foto in een ademende vorm met parallax, zwevende noten, een mini-speler met equalizer en cijfers die optellen |
 | Golvende notenbalk | Een levende notenbalk: tik een noot aan (of toets A t/m K), hij springt, geeft een ring en er stijgt een noot uit de gitaar op |
 | Lint | Schuin lint met thema's dat eindeloos voorbij schuift |
+| Mijn muziek | Je eigen singles met hoes, draaiende plaat, Apple Music-speler en knoppen naar Apple Music, YouTube Music en Spotify |
 | Liedjes | Melodieën die oplichten terwijl ze spelen, zodat de klas kan meespelen |
 | Lesplannen | Filter per groep met animatie, open een les in een venster en print hem uit |
 | Speelhoek | Boomwhacker-klavier en een ritmemaker met voorbeeldbeats |
@@ -25,12 +26,14 @@ app/            layout, pagina, stijlen (globals.css) en sitemap
 components/     alle onderdelen van de pagina (Hero, Staff, Songs, Lessons, ...)
 content/data.ts alle liedjes en lesplannen
 lib/            geluid (Web Audio), noten en de gedeelde 'noot geraakt'-bus
-public/         foto's, favicon, CNAME en robots.txt
+public/         foto's, singlehoezen, logo en app-iconen, CNAME en robots.txt
 ```
 
 ## Inhoud aanpassen
 
-Alle liedjes en lesplannen staan in **`content/data.ts`**.
+Alle liedjes, singles en lesplannen staan in **`content/data.ts`**.
+
+**Nieuwe single:** zet de hoes (vierkant, bijv. 600×600) in `public/img/singles` en voeg bovenaan `SINGLES` een blok toe. De nummers `appleAlbum` en `appleTrack` haal je uit de Apple Music-link van het nummer: `music.apple.com/nl/album/…/<appleAlbum>?i=<appleTrack>`. De bovenste single in de lijst wordt als nieuwste getoond.
 
 **Nieuw liedje:** voeg een blok toe aan `LIEDJES`:
 
@@ -52,7 +55,7 @@ Zo schrijf je de melodie:
 
 **Nieuw lesplan:** voeg een blok toe aan `LESPLANNEN`. Gebruik bij `groep` `'1-2'`, `'3-4'`, `'5-6'` of `'7-8'` en bij `kleur` een noot (`C` tot `B`). Met `pdf: '/materiaal/les.pdf'` verschijnt er een downloadknop (zet het bestand in `public/materiaal`).
 
-**Teksten en foto's:** de bio staat in `components/About.tsx`, het e-mailadres in `components/Contact.tsx` en de hero-teksten in `components/Hero.tsx`. Foto's staan in `public/img`.
+**Teksten en foto's:** de bio staat in `components/About.tsx`, het e-mailadres in `components/Contact.tsx` en de hero-teksten in `components/Hero.tsx`. Foto's staan in `public/img`. Het logo is een cartoon van Luc in `public/img/logo/luc-cartoon.webp`; de favicon en app-iconen (`favicon-48.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`) staan in `public/`.
 
 ## Lokaal werken
 

@@ -6,7 +6,7 @@ const DOORS = [
     href: '#muziek',
     c: 'var(--nC)',
     t: 'Muziek',
-    d: 'Liedjes die oplichten terwijl de klas meespeelt',
+    d: 'Mijn eigen singles en melodieën om mee te spelen',
     icon: (
       <>
         <path d="M19 34V12l18-5v22" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />

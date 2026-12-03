@@ -2,6 +2,7 @@ import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import Marquee from '@/components/Marquee';
 import Doors from '@/components/Doors';
+import Releases from '@/components/Releases';
 import Songs from '@/components/Songs';
 import Lessons from '@/components/Lessons';
 import Playground from '@/components/Playground';
@@ -20,6 +21,7 @@ export default function Home() {
         <Hero />
         <Marquee />
         <Doors />
+        <Releases />
         <Songs />
         <Lessons />
         <Playground />
