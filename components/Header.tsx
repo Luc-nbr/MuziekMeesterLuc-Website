@@ -1,7 +1,7 @@
 'use client';
 import { motion, useMotionValueEvent, useScroll, useSpring } from 'motion/react';
 import { useEffect, useState } from 'react';
-import Logo from './Logo';
+import Logo, { Wordmark } from './Logo';
 
 const LINKS = [
   ['muziek', 'Muziek'],
@@ -36,9 +36,7 @@ export default function Header() {
       <nav className="nav" aria-label="Hoofdmenu">
         <a className="logo" href="#top" aria-label="MuziekMeesterLuc, naar boven">
           <Logo />
-          <span>
-            MuziekMeester<b>Luc</b>
-          </span>
+          <Wordmark />
         </a>
         <button className="menu-btn" aria-expanded={open} aria-controls="menu" aria-label="Menu" onClick={() => setOpen(!open)}>
           <span />

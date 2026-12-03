@@ -60,7 +60,8 @@ kbd{font:700 13px/1 var(--body);background:var(--card);border-radius:8px;padding
 .stuck .nav{padding-block:8px}
 @media(min-width:1380px){.nav{padding-inline:0}}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 21px/1 var(--display);white-space:nowrap}
-.logo b{font-weight:700;color:var(--coral)}
+.wordmark{font-weight:700;letter-spacing:-.01em}
+.wm1{color:#1d78c9}.wm2{color:#12305a}.wm3{color:var(--coral)}
 .logo-mark{width:44px;height:44px;flex:none;transition:transform .4s;filter:drop-shadow(0 4px 6px rgba(18,48,90,.25))}
 .logo:hover .logo-mark{transform:rotate(-12deg) scale(1.08)}
 .menu{list-style:none;display:flex;align-items:center;gap:2px;margin:0;padding:0}
@@ -345,7 +346,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 
 /* footer */
 .foot{--ink:#f2f7fc;--bg:#12305a;position:relative;background:var(--plum);color:#f2f7fc;padding:52px max(5vw,16px) 40px}
-.foot .logo b{color:var(--nE)}
+.foot .wm1{color:#8fd0ff}.foot .wm2{color:#fff}.foot .wm3{color:var(--nE)}
 .foot-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 32px;align-items:center}
 .foot p{margin:0;color:#c4d4e6;font-size:15px}
 .foot .small{font-size:14px}
