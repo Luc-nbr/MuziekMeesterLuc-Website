@@ -90,26 +90,36 @@ function hitNote(i) {
 const staff = $('#staff');
 function drawStaff() {
   const W = staff.clientWidth, H = staff.clientHeight;
-  const g = Math.max(11, Math.min(16, H / 10));     // afstand tussen lijnen
-  const bottom = H - 30 - g * 1.4;                  // onderste lijn (E), ruimte voor lage do + label
-  const left = Math.min(70, W * .06), right = W - Math.min(40, W * .04);
+  const g = Math.max(10, Math.min(14, H / 12));     // afstand tussen lijnen
+  const A = Math.min(18, H * .1);                   // hoogte van de golf
+  const mid = H * .56;
+  const base = x => mid + A * Math.sin(x / W * Math.PI * 2.2 + .5);   // onderste lijn (E)
+  const slope = x => Math.atan(A * Math.PI * 2.2 / W * Math.cos(x / W * Math.PI * 2.2 + .5)) * 180 / Math.PI;
+  const left = Math.min(60, W * .05), right = W - Math.min(30, W * .03);
   const step = (right - left) / SCALE.length;
   let s = '';
-  for (let l = 0; l < 5; l++) s += `<line x1="0" x2="${W}" y1="${bottom - l * g}" y2="${bottom - l * g}" stroke="currentColor" stroke-width="2" opacity=".55"/>`;
+  for (let l = 0; l < 5; l++) {
+    let d = '';
+    for (let x = 0; x <= W + 10; x += 10) d += `${x ? 'L' : 'M'}${x} ${(base(x) - l * g).toFixed(1)}`;
+    s += `<path d="${d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".35"/>`;
+  }
   SCALE.forEach((n, i) => {
     const pos = i - 2;                              // 0 = onderste lijn
-    const x = left + step * (i + .5), y = bottom - pos * g / 2;
-    const rx = g * .78, ry = g * .58, up = pos < 4;
-    const sx = up ? x + rx * .9 : x - rx * .9, sy2 = up ? y - g * 3.4 : y + g * 3.4;
+    const x = left + step * (i + .5), y = base(x) - pos * g / 2, r = slope(x);
+    const rx = g * .8, ry = g * .6, up = pos < 4;
+    const sx = up ? x + rx * .88 : x - rx * .88, sy2 = up ? y - g * 3.4 : y + g * 3.4;
     s += `<g class="note" data-i="${i}" tabindex="0" role="button" aria-label="Speel ${n.replace("'", ' hoog')} (${SOLFA[i]})">`;
     s += `<rect x="${x - step / 2}" y="0" width="${step}" height="${H}" fill="transparent"/>`;
-    if (pos === -2) s += `<line x1="${x - rx * 1.6}" x2="${x + rx * 1.6}" y1="${y}" y2="${y}" stroke="currentColor" stroke-width="2"/>`;
-    s += `<line x1="${sx}" x2="${sx}" y1="${y}" y2="${sy2}" stroke="currentColor" stroke-width="2.5"/>`;
-    s += `<ellipse class="head" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(-22 ${x} ${y})" fill="${col(n)}" stroke="currentColor" stroke-width="2.5"/>`;
-    if (W > 520) s += `<text x="${x}" y="${H - 6}" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">${SOLFA[i]}</text>`;
+    s += `<g class="nb" style="animation-delay:${(-i * .6).toFixed(1)}s">`;
+    if (pos === -2) s += `<line x1="${x - rx * 1.6}" x2="${x + rx * 1.6}" y1="${y}" y2="${y}" transform="rotate(${r.toFixed(1)} ${x} ${y})" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".6"/>`;
+    s += `<line x1="${sx}" x2="${sx}" y1="${y}" y2="${sy2}" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>`;
+    s += `<ellipse class="head" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${(-22 + r).toFixed(1)} ${x} ${y})" fill="${col(n)}"/>`;
+    s += `<ellipse cx="${x - rx * .3}" cy="${y - ry * .3}" rx="${rx * .32}" ry="${ry * .22}" transform="rotate(${(-22 + r).toFixed(1)} ${x} ${y})" fill="#fff" opacity=".45"/>`;
+    s += `</g>`;
+    if (W > 520) s += `<text x="${x}" y="${(base(x) + g + 36).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor" opacity=".7">${SOLFA[i]}</text>`;
     s += `</g>`;
   });
-  staff.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="false">${s}</svg>`;
+  staff.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}</svg>`;
 }
 const staffRO = new ResizeObserver(drawStaff);
 staffRO.observe(staff);
@@ -163,46 +173,70 @@ function stopSong() {
   current.timers.forEach(clearTimeout);
   current.bus.gain.setTargetAtTime(0, ctx.currentTime, .02);
   const b = current.bus; setTimeout(() => b.disconnect(), 300);
-  current.card.querySelectorAll('.dot.on').forEach(d => d.classList.remove('on'));
-  const btn = current.card.querySelector('.play');
-  btn.setAttribute('aria-pressed', 'false'); btn.innerHTML = PLAY;
+  current.done();
   current = null;
 }
-function playSong(card) {
-  const s = LIEDJES[+card.dataset.s];
+/* speelt een liedje af; onNote(noot, k) wordt per noot aangeroepen */
+function playMelody(song, onNote, done) {
+  stopSong();
   ac();
   const bus = ctx.createGain(); bus.connect(master);
-  const beat = 60 / (s.tempo || 100);
-  const dots = card.querySelectorAll('.dot');
+  const beat = 60 / (song.tempo || 100);
   const timers = [];
   let t = ctx.currentTime + .15, k = 0;
   const t0 = t;
-  parse(s.melodie).flat().forEach(x => {
-    const dur = x.beats * beat, el = dots[k++], at = t;
+  parse(song.melodie).flat().forEach(x => {
+    const dur = x.beats * beat, at = t, idx = k++;
     if (x.n !== '_' && NOTES[x.n]) tone(NOTES[x.n].f, at, Math.min(dur * .95, 1.2), bus);
-    timers.push(setTimeout(() => {
-      card.querySelectorAll('.dot.on').forEach(d => d.classList.remove('on'));
-      el.classList.add('on');
-    }, (at - t0 + .15) * 1000));
+    timers.push(setTimeout(() => onNote(x.n, idx), (at - t0 + .15) * 1000));
     t += dur;
   });
   timers.push(setTimeout(stopSong, (t - t0 + .4) * 1000));
+  current = {bus, timers, done};
+}
+function playSong(card) {
+  const dots = card.querySelectorAll('.dot');
   const btn = card.querySelector('.play');
+  playMelody(LIEDJES[+card.dataset.s], (n, k) => {
+    card.querySelectorAll('.dot.on').forEach(d => d.classList.remove('on'));
+    dots[k].classList.add('on');
+  }, () => {
+    card.querySelectorAll('.dot.on').forEach(d => d.classList.remove('on'));
+    btn.setAttribute('aria-pressed', 'false'); btn.innerHTML = PLAY;
+  });
   btn.setAttribute('aria-pressed', 'true'); btn.innerHTML = STOP;
-  current = {card, bus, timers};
+  current.key = card;
 }
 songsEl.addEventListener('click', e => {
   const btn = e.target.closest('.play'); if (!btn) return;
   const card = btn.closest('.song');
-  const same = current && current.card === card;
+  const same = current && current.key === card;
   stopSong();
   if (!same) playSong(card);
+});
+/* hero-knop: Vader Jacob laat de noten op de golvende balk dansen */
+const heroPlay = $('#heroPlay');
+heroPlay.addEventListener('click', () => {
+  const same = current && current.key === heroPlay;
+  stopSong();
+  if (same) return;
+  const song = LIEDJES[0];
+  playMelody(song, n => {
+    const i = n === 'G,' ? 4 : SCALE.indexOf(n);
+    if (i > -1) flash(document.querySelector(`#staff .note[data-i="${i}"]`));
+  }, () => {
+    heroPlay.setAttribute('aria-pressed', 'false');
+    heroPlay.innerHTML = `<span class="pi" aria-hidden="true">▶</span> Speel ${esc(song.titel)}`;
+  });
+  current.key = heroPlay;
+  heroPlay.setAttribute('aria-pressed', 'true');
+  heroPlay.innerHTML = `<span class="pi" aria-hidden="true">■</span> Stop`;
 });
 $('#legend').innerHTML = SCALE.slice(0, 7).map((n, i) => `<span><i style="--c:${col(n)}"></i>${n} · ${SOLFA[i]}</span>`).join('');
 
 /* ---------- lesplannen ---------- */
 const plansEl = $('#plans');
-const NOTE_ICON = c => `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M17 29V9l14-4v19" fill="none" stroke="#1e1748" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="12.5" cy="29" rx="5" ry="3.8" fill="#1e1748"/><ellipse cx="26.5" cy="24.5" rx="5" ry="3.8" fill="#1e1748"/></svg>`;
+const NOTE_ICON = () => `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M17 29V9l14-4v19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="12.5" cy="29" rx="5" ry="3.8" fill="currentColor"/><ellipse cx="26.5" cy="24.5" rx="5" ry="3.8" fill="currentColor"/></svg>`;
 const groepTxt = g => g.replace('-', '–');
 let filter = 'alle';
 function renderPlans() {
