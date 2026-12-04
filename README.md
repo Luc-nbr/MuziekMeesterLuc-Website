@@ -78,7 +78,7 @@ Plak bij een single de link van het nummer op Apple Music (in Apple Music: *Dele
 
 ### Logo
 
-Het logo is een speelse cartoongitaar in `public/img/logo/logo-gitaar.webp` (twee andere varianten staan ernaast als `-alt2` en `-alt3`). De naam naast het logo staat in drie kleuren: *Muziek* blauw, *Meester* donkerblauw en *Luc* oranje (in de footer lichtblauw, wit en geel); dat regel je in `components/Logo.tsx` en de klassen `.wm1`–`.wm3` in `app/globals.css`. Het logo met tekst als losse afbeelding staat in `public/img/logo/logo-met-tekst.png`; de favicon en app-iconen staan in `public/`.
+Het logo is een cartoon van Luc in `public/img/logo/luc-cartoon.webp` (ook als `.png`). Het eerdere gitaarlogo staat er nog naast als `logo-gitaar.webp`, met twee varianten (`-alt2` en `-alt3`); wisselen doe je in `components/Logo.tsx`. De naam naast het logo staat in drie kleuren: *Muziek* blauw, *Meester* donkerblauw en *Luc* oranje (in de footer lichtblauw, wit en geel); dat regel je in `components/Logo.tsx` en de klassen `.wm1`–`.wm3` in `app/globals.css`. Het logo met tekst als losse afbeelding staat in `public/img/logo/logo-met-tekst.png`; de favicon en app-iconen staan in `public/`.
 
 ## Lokaal werken
 
