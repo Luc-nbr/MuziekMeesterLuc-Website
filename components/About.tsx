@@ -37,14 +37,6 @@ export default function About() {
               </Reveal>
             ))}
           </ul>
-          <div className="over-strip">
-            <motion.div whileHover={{ rotate: -3, scale: 1.04 }}>
-              <Image src="/img/luc-portret-600.webp" alt="Portret van Luc" width={600} height={816} />
-            </motion.div>
-            <motion.div whileHover={{ rotate: 3, scale: 1.04 }}>
-              <Image src="/img/luc-wijst-600.webp" alt="Luc wijst lachend naar de camera" width={600} height={779} />
-            </motion.div>
-          </div>
         </div>
       </div>
     </section>

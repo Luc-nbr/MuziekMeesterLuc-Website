@@ -160,7 +160,7 @@ kbd{font:700 13px/1 var(--body);background:var(--card);border-radius:8px;padding
 @keyframes mq{to{transform:translateX(-50%)}}
 
 /* ingangen */
-.ontdek{background:var(--bg);padding-top:clamp(48px,6vw,80px);padding-bottom:0}
+.ontdek{background:var(--bg);padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(76px,8vw,104px)}
 .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .door{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:20px 22px;background:var(--card);border-radius:var(--r);text-decoration:none;box-shadow:var(--shadow);border:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
 .door-ic{display:grid;place-items:center;width:64px;height:64px;border-radius:44% 56% 52% 48%/55% 45% 55% 45%;background:color-mix(in srgb,var(--c) 28%,var(--card));color:color-mix(in srgb,var(--c) 70%,#12305a)}
@@ -324,9 +324,6 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .facts li{background:var(--card);border-radius:20px;padding:14px 16px;box-shadow:0 2px 0 var(--line)}
 .facts b{display:block;font:600 19px/1.2 var(--display)}
 .facts span{font-size:15px;color:var(--soft)}
-.over-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:400px}
-.over-strip img{aspect-ratio:1;object-fit:cover;object-position:50% 15%;width:100%;border-radius:50% 50% 46% 54%/55% 48% 52% 45%}
-.over-strip div:nth-child(2) img{border-radius:56% 44% 52% 48%/46% 54% 46% 54%}
 
 /* contact */
 .contact{background:var(--bg)}
