@@ -1,0 +1,7 @@
+# Instellingen voor als je cms.muziekmeesterluc.nl op Netlify zet
+# (base directory: cms). Er hoeft niets gebouwd te worden.
+[build]
+  publish = "."
+  command = ""
+  # alleen opnieuw publiceren als er in deze map iets verandert
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."

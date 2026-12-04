@@ -1,0 +1,53 @@
+{
+  "hero": {
+    "hallo": "Hoi, ik ben Luc · muziekmeester",
+    "titel": "Muziek maken doe je samen",
+    "intro": "Liedjes om mee te spelen, kant-en-klare lesplannen en speelse digitale tools voor muziekles op de basisschool. Gratis te gebruiken in je eigen klas.",
+    "knop1": "Bekijk de lesplannen",
+    "knop2": "Naar de speelhoek",
+    "foto": "/img/luc-gitaar-1000.webp",
+    "fotoAlt": "Luc speelt gitaar"
+  },
+  "lint": ["Zingen", "Ritme", "Boomwhackers", "Luisteren", "Bewegen", "Componeren", "Samen spelen"],
+  "tegels": {
+    "muziek": "Mijn eigen singles en melodieën om mee te spelen",
+    "lesplannen": "Complete lessen per groep, klaar om te printen",
+    "speelhoek": "Digitaal klavier en ritmemaker voor het digibord"
+  },
+  "muziek": {
+    "kop": "Mijn muziek",
+    "intro": "Eigen liedjes voor in de klas, thuis en onderweg. Luister hier een stukje of beluister ze helemaal op je favoriete streamingdienst."
+  },
+  "meespelen": {
+    "kop": "Liedjes om mee te spelen",
+    "intro": "Druk op play en speel mee: elke noot licht op in zijn eigen boomwhacker-kleur. Handig op het digibord, met boomwhackers, klokkenspel of gewoon meezingen."
+  },
+  "lesplannen": {
+    "kop": "Lesplannen",
+    "intro": "Complete lessen met doel, materiaal en stap-voor-stap opbouw. Open een les, gebruik hem direct of print hem uit."
+  },
+  "speelhoek": {
+    "kop": "Speelhoek",
+    "intro": "Digitaal lesmateriaal dat je zo op het digibord zet. Geen account, geen installatie: klikken en spelen."
+  },
+  "over": {
+    "kop": "Over Luc",
+    "alineas": [
+      "Ik ben Luc, muziekmeester en gitarist. Ik geloof dat elk kind muzikaal is. Het moet alleen de kans krijgen om het te ontdekken: door te zingen, te klappen, te spelen en vooral door het samen te doen.",
+      "Op MuziekMeesterLuc verzamel ik de lessen, liedjes en tools die werken in de klas. Alles is zo gemaakt dat je het als leerkracht direct kunt gebruiken, ook als je zelf geen muzikant bent."
+    ],
+    "foto": "/img/luc-lacht-1000.webp",
+    "fotoAlt": "Luc lacht met zijn gitaar",
+    "kenmerken": [
+      { "titel": "Muziek", "tekst": "Liedjes met meespeel-noten" },
+      { "titel": "Lessen", "tekst": "Voor groep 1 t/m 8" },
+      { "titel": "Speelhoek", "tekst": "Klavier en ritmemaker" }
+    ]
+  },
+  "contact": {
+    "kop": "Samen muziek maken?",
+    "intro": "Een workshop op jouw school, een vraag over een les of een idee voor nieuw materiaal? Stuur me een bericht.",
+    "email": "hallo@muziekmeesterluc.nl"
+  },
+  "footer": "Liedjes, lesplannen en digitaal materiaal voor muziek op de basisschool."
+}

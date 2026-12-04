@@ -1,0 +1,216 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Beheer van muziekmeesterluc.nl, te vinden op cms.muziekmeesterluc.nl. Log in met GitHub.
+# Elke wijziging wordt een commit op main; de site bouwt daarna vanzelf opnieuw (1-2 minuten).
+
+backend:
+  name: github
+  repo: luc-nbr/MuziekMeesterLuc-Website
+  branch: main
+  commit_messages:
+    update: "Beheer: {{collection}} bijgewerkt"
+    uploadMedia: "Beheer: bestand {{path}} toegevoegd"
+    deleteMedia: "Beheer: bestand {{path}} verwijderd"
+
+site_url: https://muziekmeesterluc.nl
+display_url: https://muziekmeesterluc.nl
+logo_url: /logo.webp
+
+# Foto's, hoezen, pdf's en mp3's: alles staat in public/img, zo zie je ook de bestaande foto's
+media_folder: /public/img
+public_folder: /img
+
+collections:
+  # ------------------------------------------------------------ TEKSTEN
+  - name: teksten
+    label: Teksten en foto's
+    icon: edit_note
+    files:
+      - name: teksten
+        label: Alle teksten op de site
+        file: content/teksten.json
+        fields:
+          - name: hero
+            label: Bovenaan (hero)
+            widget: object
+            fields:
+              - { name: hallo, label: Welkomstlabel, widget: string }
+              - { name: titel, label: Grote titel, widget: string, hint: "Het laatste woord krijgt een oranje golflijn." }
+              - { name: intro, label: Introtekst, widget: text }
+              - { name: knop1, label: Tekst knop 1 (naar lesplannen), widget: string }
+              - { name: knop2, label: Tekst knop 2 (naar speelhoek), widget: string }
+              - { name: foto, label: Foto, widget: image, hint: "Staande foto werkt het best; het midden-boven blijft zichtbaar." }
+              - { name: fotoAlt, label: Beschrijving van de foto, widget: string, hint: "Voor schermlezers en zoekmachines." }
+          - name: lint
+            label: Woorden in het schuivende lint
+            widget: list
+            field: { name: woord, label: Woord, widget: string }
+          - name: tegels
+            label: Drie tegels onder het lint
+            widget: object
+            fields:
+              - { name: muziek, label: Tegel Muziek, widget: string }
+              - { name: lesplannen, label: Tegel Lesplannen, widget: string }
+              - { name: speelhoek, label: Tegel Speelhoek, widget: string }
+          - name: muziek
+            label: Sectie Mijn muziek
+            widget: object
+            fields:
+              - { name: kop, label: Kop, widget: string }
+              - { name: intro, label: Intro, widget: text }
+          - name: meespelen
+            label: Sectie Liedjes om mee te spelen
+            widget: object
+            fields:
+              - { name: kop, label: Kop, widget: string }
+              - { name: intro, label: Intro, widget: text }
+          - name: lesplannen
+            label: Sectie Lesplannen
+            widget: object
+            fields:
+              - { name: kop, label: Kop, widget: string }
+              - { name: intro, label: Intro, widget: text }
+          - name: speelhoek
+            label: Sectie Speelhoek
+            widget: object
+            fields:
+              - { name: kop, label: Kop, widget: string }
+              - { name: intro, label: Intro, widget: text }
+          - name: over
+            label: Sectie Over Luc
+            widget: object
+            fields:
+              - { name: kop, label: Kop, widget: string }
+              - name: alineas
+                label: Alinea's
+                widget: list
+                field: { name: alinea, label: Alinea, widget: text }
+              - { name: foto, label: Foto, widget: image }
+              - { name: fotoAlt, label: Beschrijving van de foto, widget: string }
+              - name: kenmerken
+                label: Kaartjes onder de tekst
+                widget: list
+                summary: "{{fields.titel}}"
+                fields:
+                  - { name: titel, label: Titel, widget: string }
+                  - { name: tekst, label: Tekst, widget: string }
+          - name: contact
+            label: Sectie Contact
+            widget: object
+            fields:
+              - { name: kop, label: Kop, widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - { name: email, label: E-mailadres, widget: string, hint: "Hier komen berichten van het contactformulier binnen." }
+          - { name: footer, label: Tekst onderaan (footer), widget: string }
+
+  # ------------------------------------------------------------ LESPLANNEN
+  - name: lesplannen
+    label: Lesplannen
+    icon: school
+    files:
+      - name: lesplannen
+        label: Alle lesplannen
+        file: content/lesplannen.json
+        fields:
+          - name: lesplannen
+            label: Lesplannen
+            label_singular: lesplan
+            widget: list
+            collapsed: true
+            summary: "{{fields.titel}} · groep {{fields.groep}}"
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - name: groep
+                label: Groep
+                widget: select
+                options:
+                  - { label: Groep 1-2, value: "1-2" }
+                  - { label: Groep 3-4, value: "3-4" }
+                  - { label: Groep 5-6, value: "5-6" }
+                  - { label: Groep 7-8, value: "7-8" }
+              - { name: thema, label: Thema, widget: string, hint: "Bijvoorbeeld Zingen, Ritme, Luisteren, Instrumenten of Componeren." }
+              - { name: duur, label: Duur in minuten, widget: number, value_type: int, min: 5, max: 240 }
+              - name: kleur
+                label: Kleur van de kaart
+                widget: select
+                options:
+                  - { label: Rood (do), value: C }
+                  - { label: Oranje (re), value: D }
+                  - { label: Geel (mi), value: E }
+                  - { label: Groen (fa), value: F }
+                  - { label: Turquoise (sol), value: G }
+                  - { label: Blauw (la), value: A }
+                  - { label: Roze (si), value: B }
+              - { name: kort, label: Korte omschrijving (op de kaart), widget: string }
+              - { name: doel, label: Lesdoel, widget: text }
+              - name: materiaal
+                label: Materiaal
+                widget: list
+                field: { name: item, label: Materiaal, widget: string }
+              - name: stappen
+                label: Stappen
+                widget: list
+                field: { name: stap, label: Stap, widget: text }
+              - { name: tip, label: Tip, widget: text, required: false }
+              - { name: pdf, label: "Download (pdf of werkblad)", widget: file, required: false, hint: "Verschijnt als downloadknop in het lesplan." }
+
+  # ------------------------------------------------------------ LIEDJES
+  - name: liedjes
+    label: Meespeel-liedjes
+    icon: music_note
+    files:
+      - name: liedjes
+        label: Liedjes om mee te spelen
+        file: content/liedjes.json
+        fields:
+          - name: liedjes
+            label: Liedjes
+            label_singular: liedje
+            widget: list
+            collapsed: true
+            summary: "{{fields.titel}}"
+            hint: "Het eerste liedje speelt ook in de speler bovenaan de site."
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: info, label: Info (maker · groep), widget: string }
+              - { name: tempo, label: Tempo (tellen per minuut), widget: number, value_type: int, min: 40, max: 200 }
+              - name: melodie
+                label: Melodie
+                widget: text
+                hint: "Noten C D E F G A B met spaties. C' = hoge do, G, = lage sol. :2 = twee tellen, :.5 = halve tel, _ = rust, | = maatstreep. Voorbeeld: C D E C | E F G:2"
+              - { name: audio, label: "Eigen opname (mp3, optioneel)", widget: file, required: false }
+
+  # ------------------------------------------------------------ SINGLES
+  - name: singles
+    label: Mijn muziek
+    icon: album
+    files:
+      - name: singles
+        label: Singles en streaminglinks
+        file: content/singles.json
+        fields:
+          - name: artiest
+            label: Artiest en streamingdiensten
+            widget: object
+            collapsed: true
+            fields:
+              - { name: naam, label: Artiestnaam, widget: string }
+              - { name: apple, label: Apple Music (artiestpagina), widget: string }
+              - { name: youtube, label: YouTube (kanaal), widget: string }
+              - { name: spotify, label: Spotify (artiestpagina), widget: string }
+          - name: singles
+            label: Singles
+            label_singular: single
+            widget: list
+            collapsed: true
+            summary: "{{fields.titel}} · {{fields.datum}}"
+            hint: "De volgorde maakt niet uit: de site zet de nieuwste vanzelf bovenaan."
+            fields:
+              - { name: titel, label: Titel, widget: string }
+              - { name: datum, label: Releasedatum, widget: datetime, type: date, format: "YYYY-MM-DD", picker_utc: true }
+              - { name: duur, label: "Duur (m:ss)", widget: string, pattern: ['^\d+:\d{2}$', "Schrijf als 2:18"] }
+              - { name: genre, label: Genre, widget: string }
+              - { name: hoes, label: Hoes (vierkant), widget: image }
+              - name: apple
+                label: Link op Apple Music
+                widget: string
+                hint: "Open het nummer in Apple Music, kies Delen > Kopieer link en plak hem hier. De speler op de site haalt de rest uit deze link."
