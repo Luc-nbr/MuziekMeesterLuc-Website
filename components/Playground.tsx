@@ -2,6 +2,7 @@
 import { motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import Reveal from './Reveal';
+import { TEKST } from '@/content/data';
 import { ac, DRUMS, type Drum } from '@/lib/audio';
 import { hitNote, onNoteHit } from '@/lib/bus';
 import { NOTES, SCALE, SOLFA, noteColor } from '@/lib/notes';
@@ -191,8 +192,8 @@ export default function Playground() {
     <section className="band speel wavy flip" id="speelhoek">
       <div className="wrap">
         <Reveal className="sec-head">
-          <h2>Speelhoek</h2>
-          <p>Digitaal lesmateriaal dat je zo op het digibord zet. Geen account, geen installatie: klikken en spelen.</p>
+          <h2>{TEKST.speelhoek.kop}</h2>
+          <p>{TEKST.speelhoek.intro}</p>
         </Reveal>
         <div className="tools">
           <Reveal as="article" className="tool">

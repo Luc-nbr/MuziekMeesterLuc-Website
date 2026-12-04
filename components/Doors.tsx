@@ -1,12 +1,13 @@
 'use client';
 import { motion } from 'motion/react';
+import { TEKST } from '@/content/data';
 
 const DOORS = [
   {
     href: '#muziek',
     c: 'var(--nC)',
     t: 'Muziek',
-    d: 'Mijn eigen singles en melodieën om mee te spelen',
+    d: TEKST.tegels.muziek,
     icon: (
       <>
         <path d="M19 34V12l18-5v22" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -19,7 +20,7 @@ const DOORS = [
     href: '#lesplannen',
     c: 'var(--nF)',
     t: 'Lesplannen',
-    d: 'Complete lessen per groep, klaar om te printen',
+    d: TEKST.tegels.lesplannen,
     icon: (
       <>
         <rect x="10" y="7" width="28" height="34" rx="6" fill="none" stroke="currentColor" strokeWidth="3.5" />
@@ -31,7 +32,7 @@ const DOORS = [
     href: '#speelhoek',
     c: 'var(--nA)',
     t: 'Speelhoek',
-    d: 'Digitaal klavier en ritmemaker voor het digibord',
+    d: TEKST.tegels.speelhoek,
     icon: (
       <>
         <rect x="8" y="10" width="7" height="30" rx="3.5" fill="currentColor" />

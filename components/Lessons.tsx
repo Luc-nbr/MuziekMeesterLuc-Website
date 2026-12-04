@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Reveal from './Reveal';
-import { LESPLANNEN, type Lesplan } from '@/content/data';
+import { LESPLANNEN, TEKST, type Lesplan } from '@/content/data';
 
 const GROEPEN = ['alle', '1-2', '3-4', '5-6', '7-8'] as const;
 const g = (s: string) => s.replace('-', '–');
@@ -103,8 +103,8 @@ export default function Lessons() {
     <section className="band lessen wavy" id="lesplannen">
       <div className="wrap">
         <Reveal className="sec-head">
-          <h2>Lesplannen</h2>
-          <p>Complete lessen met doel, materiaal en stap-voor-stap opbouw. Open een les, gebruik hem direct of print hem uit.</p>
+          <h2>{TEKST.lesplannen.kop}</h2>
+          <p>{TEKST.lesplannen.intro}</p>
         </Reveal>
         <div className="filters" role="group" aria-label="Filter op groep">
           {GROEPEN.map((gr) => (

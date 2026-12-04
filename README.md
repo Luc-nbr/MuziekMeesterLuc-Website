@@ -24,38 +24,61 @@ Bezoekers die op hun apparaat "minder beweging" hebben ingesteld, krijgen een ru
 ```
 app/            layout, pagina, stijlen (globals.css) en sitemap
 components/     alle onderdelen van de pagina (Hero, Staff, Songs, Lessons, ...)
-content/data.ts alle liedjes en lesplannen
+content/        alle teksten, liedjes, lesplannen en singles (JSON)
 lib/            geluid (Web Audio), noten en de gedeelde 'noot geraakt'-bus
+cms/            het beheer voor cms.muziekmeesterluc.nl
 public/         foto's, singlehoezen, logo en app-iconen, CNAME en robots.txt
 ```
 
 ## Inhoud aanpassen
 
-Alle liedjes, singles en lesplannen staan in **`content/data.ts`**.
+Alle inhoud staat in vier bestanden in `content/`:
 
-**Nieuwe single:** zet de hoes (vierkant, bijv. 600×600) in `public/img/singles` en voeg bovenaan `SINGLES` een blok toe. De nummers `appleAlbum` en `appleTrack` haal je uit de Apple Music-link van het nummer: `music.apple.com/nl/album/…/<appleAlbum>?i=<appleTrack>`. De bovenste single in de lijst wordt als nieuwste getoond.
+| Bestand | Wat erin staat |
+|---|---|
+| `teksten.json` | Alle teksten en de twee grote foto's: hero, lint, tegels, koppen en intro's, Over Luc, contact (met e-mailadres) en footer |
+| `lesplannen.json` | De lesplannen |
+| `liedjes.json` | De meespeel-liedjes |
+| `singles.json` | Je eigen singles en de links naar Apple Music, YouTube en Spotify |
 
-**Nieuw liedje:** voeg een blok toe aan `LIEDJES`:
+`content/data.ts` leest ze in. Je bewerkt ze het makkelijkst via het beheer (hieronder), maar het mag ook direct in de bestanden.
 
-```ts
-{
-  titel: 'Mijn liedje',
-  info: 'Luc · groep 3–6',
-  tempo: 100,
-  melodie: 'C D E C | E F G:2',
-  audio: '/muziek/mijn-liedje.mp3', // optioneel: eigen opname in public/muziek
-}
-```
+### Beheer op cms.muziekmeesterluc.nl
 
-Zo schrijf je de melodie:
+Het beheer is een aparte site in de map `cms/` (gemaakt met [Sveltia CMS](https://sveltiacms.app), gratis). Je bewerkt er teksten, foto's, lesplannen, liedjes en singles via formulieren. Bij **Opslaan** zet het beheer je wijziging als commit op `main` in deze repository; de workflow bouwt de site dan opnieuw en na 1 à 2 minuten staat het live.
+
+**Inloggen:** kies *Sign In Using Access Token*. Het venster heeft een link naar GitHub waar je een token maakt met de juiste rechten; plak die en je bent binnen. De browser onthoudt de token. Alleen mensen met schrijfrechten op deze repository kunnen inloggen.
+
+**Online zetten** (eenmalig, bijvoorbeeld op Netlify, gratis):
+
+1. Maak op [netlify.com](https://www.netlify.com) een nieuwe site via *Import an existing project* en kies deze repository.
+2. Zet *Base directory* op `cms`, laat *Build command* leeg en zet *Publish directory* op `cms`. Het bestand `cms/netlify.toml` zorgt dat het beheer alleen opnieuw publiceert als er in `cms/` iets verandert.
+3. Voeg onder *Domain management* het domein `cms.muziekmeesterluc.nl` toe.
+4. Maak bij je domeinregistrar een `CNAME`-record voor `cms` naar het adres dat Netlify geeft (iets als `jouw-site.netlify.app`).
+
+Cloudflare Pages of Vercel werken ook: wijs ze naar de map `cms` zonder bouwstap.
+
+Wil je inloggen met een knop *Sign In with GitHub* in plaats van een token? Op Netlify kan dat met een GitHub OAuth-app; zie [de uitleg van Sveltia CMS](https://sveltiacms.app/en/docs/backends/github).
+
+**Wat waar komt:** geüploade foto's, hoezen, pdf's en mp3's komen in `public/img`. De velden staan in `cms/config.yml`.
+
+### Melodie schrijven
+
+Bij een liedje schrijf je de melodie zo:
 
 - `C D E F G A B` zijn de noten, `C'` is de hoge do en `G,` de lage sol
 - `:2` is twee tellen, `:.5` een halve tel en `_` een rust
 - `|` zet een maatstreep
 
-**Nieuw lesplan:** voeg een blok toe aan `LESPLANNEN`. Gebruik bij `groep` `'1-2'`, `'3-4'`, `'5-6'` of `'7-8'` en bij `kleur` een noot (`C` tot `B`). Met `pdf: '/materiaal/les.pdf'` verschijnt er een downloadknop (zet het bestand in `public/materiaal`).
+Voorbeeld: `C D E C | E F G:2`. Het eerste liedje in de lijst speelt ook in de speler bovenaan de site.
 
-**Teksten en foto's:** de bio staat in `components/About.tsx`, het e-mailadres in `components/Contact.tsx` en de hero-teksten in `components/Hero.tsx`. Foto's staan in `public/img`. Het logo is een speelse cartoongitaar in `public/img/logo/logo-gitaar.webp` (twee andere varianten staan ernaast als `-alt2` en `-alt3`). De naam naast het logo staat in drie kleuren: *Muziek* blauw, *Meester* donkerblauw en *Luc* oranje (in de footer lichtblauw, wit en geel); dat regel je in `components/Logo.tsx` en de klassen `.wm1`–`.wm3` in `app/globals.css`. Het logo met tekst als losse afbeelding staat in `public/img/logo/logo-met-tekst.png`; de favicon en app-iconen (`favicon-48.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`) staan in `public/`.
+### Singles
+
+Plak bij een single de link van het nummer op Apple Music (in Apple Music: *Delen > Kopieer link*). De speler op de site haalt de rest uit die link. De volgorde maakt niet uit: de nieuwste single staat vanzelf bovenaan.
+
+### Logo
+
+Het logo is een speelse cartoongitaar in `public/img/logo/logo-gitaar.webp` (twee andere varianten staan ernaast als `-alt2` en `-alt3`). De naam naast het logo staat in drie kleuren: *Muziek* blauw, *Meester* donkerblauw en *Luc* oranje (in de footer lichtblauw, wit en geel); dat regel je in `components/Logo.tsx` en de klassen `.wm1`–`.wm3` in `app/globals.css`. Het logo met tekst als losse afbeelding staat in `public/img/logo/logo-met-tekst.png`; de favicon en app-iconen staan in `public/`.
 
 ## Lokaal werken
 

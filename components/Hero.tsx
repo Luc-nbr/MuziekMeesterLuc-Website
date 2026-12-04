@@ -3,12 +3,13 @@ import Image from 'next/image';
 import { animate, motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import Staff from './Staff';
-import { LESPLANNEN, LIEDJES, SINGLES } from '@/content/data';
+import { LESPLANNEN, LIEDJES, SINGLES, TEKST } from '@/content/data';
 import { hitNote, onNoteHit } from '@/lib/bus';
 import { onPlayingChange, playMelody, stopMelody } from '@/lib/audio';
 import { SCALE, noteColor, scaleIndex } from '@/lib/notes';
 
-const WORDS = ['Muziek', 'maken', 'doe', 'je', 'samen'];
+const H = TEKST.hero;
+const WORDS = H.titel.trim().split(/\s+/);
 const spring = { type: 'spring', stiffness: 260, damping: 18 } as const;
 
 /* kleine noot-icoontjes die uit de gitaar omhoog zweven */
@@ -79,6 +80,7 @@ export default function Hero() {
   }, []);
 
   const toggle = () => {
+    if (!song) return;
     if (playing) return stopMelody();
     playMelody('hero', song, (n) => {
       const i = scaleIndex(n);
@@ -128,12 +130,12 @@ export default function Hero() {
             >
               <Image src="/img/logo/logo-gitaar.webp" alt="" width={80} height={80} />
             </motion.span>
-            Hoi, ik ben Luc · muziekmeester
+            {H.hallo}
           </motion.p>
 
           <h1 aria-label={WORDS.join(' ')}>
             {WORDS.map((w, i) => (
-              <span className="w" key={w} aria-hidden="true">
+              <span className="w" key={i} aria-hidden="true">
                 <motion.span
                   initial={{ y: '110%', rotate: 6 }}
                   animate={{ y: '0%', rotate: 0 }}
@@ -141,7 +143,7 @@ export default function Hero() {
                 >
                   {w}
                 </motion.span>
-                {w === 'samen' && (
+                {i === WORDS.length - 1 && (
                   <svg className="squiggle" viewBox="0 0 220 24" preserveAspectRatio="none">
                     <motion.path
                       d="M4 16C30 6 52 6 74 14s46 10 70 2 50-10 72-2"
@@ -160,16 +162,15 @@ export default function Hero() {
           </h1>
 
           <motion.p className="lead" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, duration: 0.6 }}>
-            Liedjes om mee te spelen, kant-en-klare lesplannen en speelse digitale tools voor muziekles op de basisschool.
-            Gratis te gebruiken in je eigen klas.
+            {H.intro}
           </motion.p>
 
           <motion.div className="cta" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.6 }}>
             <motion.a className="btn btn-ink" href="#lesplannen" whileHover={{ y: -3 }} whileTap={{ scale: 0.96 }}>
-              Bekijk de lesplannen
+              {H.knop1}
             </motion.a>
             <motion.a className="btn btn-line" href="#speelhoek" whileHover={{ y: -3 }} whileTap={{ scale: 0.96 }}>
-              Naar de speelhoek
+              {H.knop2}
             </motion.a>
           </motion.div>
 
@@ -190,8 +191,8 @@ export default function Hero() {
             transition={{ type: 'spring', stiffness: 120, damping: 16, delay: 0.2 }}
           >
             <Image
-              src="/img/luc-gitaar-1000.webp"
-              alt="Luc speelt gitaar"
+              src={H.foto}
+              alt={H.fotoAlt}
               width={1000}
               height={1239}
               priority
@@ -225,6 +226,7 @@ export default function Hero() {
             ))}
           </div>
 
+          {song && (
           <motion.div className="pos-player" style={{ x: cardX, y: cardY }}>
           <motion.div
             className={`player${playing ? ' on' : ''}`}
@@ -256,6 +258,7 @@ export default function Hero() {
             </span>
           </motion.div>
           </motion.div>
+          )}
 
           <motion.div className="pos-card" style={{ x: backX, y: backY }}>
           <motion.a

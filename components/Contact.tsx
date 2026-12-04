@@ -1,7 +1,6 @@
 'use client';
 import Reveal from './Reveal';
-
-export const EMAIL = 'hallo@muziekmeesterluc.nl';
+import { EMAIL, TEKST } from '@/content/data';
 
 export default function Contact() {
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -17,8 +16,8 @@ export default function Contact() {
     <section className="band contact wavy flip" id="contact">
       <div className="wrap contact-grid">
         <Reveal>
-          <h2>Samen muziek maken?</h2>
-          <p>Een workshop op jouw school, een vraag over een les of een idee voor nieuw materiaal? Stuur me een bericht.</p>
+          <h2>{TEKST.contact.kop}</h2>
+          <p>{TEKST.contact.intro}</p>
           <p className="mail">
             <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </p>

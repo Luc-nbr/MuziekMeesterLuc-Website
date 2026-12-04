@@ -1,6 +1,8 @@
 import { SCALE, noteColor } from '@/lib/notes';
 
-const ITEMS = ['Zingen', 'Ritme', 'Boomwhackers', 'Luisteren', 'Bewegen', 'Componeren', 'Samen spelen'];
+import { TEKST } from '@/content/data';
+
+const ITEMS = TEKST.lint;
 
 /** Een schuin lint dat eindeloos voorbij schuift. */
 export default function Marquee() {

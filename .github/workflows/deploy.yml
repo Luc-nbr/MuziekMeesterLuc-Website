@@ -3,6 +3,7 @@ name: Publiceer op GitHub Pages
 on:
   push:
     branches: [main]
+    paths-ignore: ['cms/**', 'README.md']
   workflow_dispatch:
 
 permissions:

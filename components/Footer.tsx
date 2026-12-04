@@ -1,4 +1,5 @@
 import Logo, { Wordmark } from './Logo';
+import { TEKST } from '@/content/data';
 
 export default function Footer() {
   return (
@@ -8,7 +9,7 @@ export default function Footer() {
           <Logo />
           <Wordmark />
         </a>
-        <p>Liedjes, lesplannen en digitaal materiaal voor muziek op de basisschool.</p>
+        <p>{TEKST.footer}</p>
         <p className="small">© {new Date().getFullYear()} MuziekMeesterLuc · muziekmeesterluc.nl</p>
       </div>
     </footer>

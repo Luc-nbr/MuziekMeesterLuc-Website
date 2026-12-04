@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
 import Reveal from './Reveal';
-import { ARTIEST, SINGLES } from '@/content/data';
+import { ARTIEST, SINGLES, TEKST } from '@/content/data';
 
 const MAANDEN = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
 const datum = (d: string) => {
@@ -32,16 +32,14 @@ function Platforms() {
 
 export default function Releases() {
   const [active, setActive] = useState(0);
-  const s = SINGLES[active];
+  const s = SINGLES[Math.min(active, SINGLES.length - 1)];
+  if (!s) return null;
   return (
     <section className="band releases wavy" id="muziek">
       <div className="wrap">
         <Reveal className="sec-head">
-          <h2>Mijn muziek</h2>
-          <p>
-            Eigen liedjes voor in de klas, thuis en onderweg. Luister hier een stukje of beluister ze helemaal op je favoriete
-            streamingdienst.
-          </p>
+          <h2>{TEKST.muziek.kop}</h2>
+          <p>{TEKST.muziek.intro}</p>
         </Reveal>
 
         <div className="rel-grid">

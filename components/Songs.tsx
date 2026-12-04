@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Reveal from './Reveal';
-import { LIEDJES, type Liedje } from '@/content/data';
+import { LIEDJES, TEKST, type Liedje } from '@/content/data';
 import { onPlayingChange, playMelody, stopMelody } from '@/lib/audio';
 import { hitNote } from '@/lib/bus';
 import { NOTES, SCALE, SOLFA, noteColor, parseMelody, scaleIndex } from '@/lib/notes';
@@ -76,11 +76,8 @@ export default function Songs() {
     <section className="band muziek" id="meespelen">
       <div className="wrap">
         <Reveal className="sec-head">
-          <h2>Liedjes om mee te spelen</h2>
-          <p>
-            Druk op play en speel mee: elke noot licht op in zijn eigen boomwhacker-kleur. Handig op het digibord, met boomwhackers,
-            klokkenspel of gewoon meezingen.
-          </p>
+          <h2>{TEKST.meespelen.kop}</h2>
+          <p>{TEKST.meespelen.intro}</p>
         </Reveal>
         <div className="songs">
           {LIEDJES.map((s, i) => (
